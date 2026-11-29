@@ -188,3 +188,13 @@ ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;le
 .gap-list a span.fix{flex-shrink:0;font-weight:800;font-size:13px;letter-spacing:2px;color:var(--orange)}
 .q a.howto{font-size:13px;font-weight:700;letter-spacing:1px;color:#9A9685;text-decoration:none;margin-left:8px;white-space:nowrap}
 .q a.howto:hover{color:var(--orange)}
+/* Gear guide product cards + inline guide buttons */
+.product{gap:10px}
+.pimg{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:var(--radius)}
+.pimg.ph{background:repeating-linear-gradient(-45deg,#23261C 0 14px,#1B1D15 14px 28px);display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:3px;font-size:13px;color:#8A8676}
+.price{font-family:var(--display);font-size:28px;color:var(--orange)!important}
+.disclosure{font-size:13.5px;color:#9A9685;margin-top:22px;max-width:820px}
+a.gl{display:inline-block;margin-left:8px;padding:2px 9px;border:1.5px solid var(--orange);border-radius:3px;font-size:11.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);text-decoration:none;white-space:nowrap;vertical-align:1px}
+a.gl:hover{background:var(--orange);color:var(--ink)}
+.section-bone a.gl{color:var(--orange-dk);border-color:var(--orange-dk)}
+.icon{width:46px;height:46px;flex-shrink:0}

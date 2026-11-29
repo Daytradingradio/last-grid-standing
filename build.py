@@ -69,7 +69,7 @@ def page(name, title, desc, navkey, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Black+Ops+One&amp;family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -98,10 +98,64 @@ def page(name, title, desc, navkey, body):
 <p class="fine">© <span data-year>2026</span> Last Grid Standing. Information on this site is for general education only — it is not medical, legal or professional advice. Know and follow your local, state and federal laws on firearms, hunting, fishing, trapping and foraging.</p>
 </div>
 </footer>
-<script src="assets/main.js?v=3"></script>
+<script src="assets/main.js?v=4"></script>
 </body>
 </html>
 """
+
+GEARLINKS = [
+    (r"squeeze (or straw )?filter|filter bottle|straw filter", "squeeze-water-filter"),
+    (r"gravity filter|water filter", "gravity-water-filter"),
+    (r"purification tablets|chlorine dioxide tablets|\btablets\b", "water-purification-tablets"),
+    (r"55-gallon|water barrel", "water-storage-barrel"),
+    (r"bathtub (water )?bladder|tub water bladder", "bathtub-water-bladder"),
+    (r"water jugs|food-grade water jugs|jugs", "water-storage-jugs"),
+    (r"camp stove", "camp-stove"),
+    (r"sleeping bag", "cold-weather-sleeping-bag"),
+    (r"indoor-safe (propane )?heater|indoor-rated heat", "indoor-safe-propane-heater"),
+    (r"carbon[- ]monoxide detector|\bCO detector", "co-detector"),
+    (r"headlamp", "headlamp"),
+    (r"lantern", "led-lantern"),
+    (r"power station", "portable-power-station"),
+    (r"generator", "dual-fuel-generator"),
+    (r"weather radio", "noaa-weather-radio"),
+    (r"\bFRS\b|\bGMRS\b|walkie", "two-way-radios"),
+    (r"tourniquet", "tourniquet"),
+    (r"trauma kit|first-aid kit|first aid kit", "trauma-first-aid-kit"),
+    (r"fixed-blade knife", "fixed-blade-knife"),
+    (r"multitool", "multitool"),
+    (r"ferro rod", "ferro-rod"),
+    (r"\bcompass\b", "compass"),
+    (r"freeze-dried|long-term emergency food", "emergency-food-kit"),
+    (r"document (pouch|bag)|waterproof pouch", "fireproof-document-bag"),
+    (r"backpack", "go-bag-backpack"),
+]
+
+SHORT = {"squeeze-water-filter":"Squeeze filter","gravity-water-filter":"Water filter","water-purification-tablets":"Tablets",
+ "water-storage-barrel":"Water barrel","bathtub-water-bladder":"Tub bladder","water-storage-jugs":"Water jugs","camp-stove":"Camp stove",
+ "cold-weather-sleeping-bag":"Sleeping bag","indoor-safe-propane-heater":"Heater","co-detector":"CO detector","headlamp":"Headlamp",
+ "led-lantern":"Lantern","portable-power-station":"Power station","dual-fuel-generator":"Generator","noaa-weather-radio":"Weather radio",
+ "two-way-radios":"Radios","tourniquet":"Tourniquet","trauma-first-aid-kit":"First-aid kit","fixed-blade-knife":"Knife","multitool":"Multitool",
+ "ferro-rod":"Ferro rod","compass":"Compass","emergency-food-kit":"Emergency food","fireproof-document-bag":"Document bag","go-bag-backpack":"Backpack"}
+
+def add_gear_links(name, body):
+    """Puts a small 'Guide' button next to every mention of a gear item in list items and card titles."""
+    if name.startswith("gear-") or name in ("index", "tools"):
+        return body
+    def link(m):
+        inner = m.group(2)
+        if 'class="gl"' in inner:
+            return m.group(0)
+        plain = re.sub(r"<[^>]+>", "", inner)
+        added, btns = set(), ""
+        for pat, slug in GEARLINKS:
+            if slug not in added and re.search(pat, plain, re.I):
+                added.add(slug); btns += f' <a class="gl" href="gear-{slug}.html">{SHORT.get(slug, "Gear")} guide →</a>'
+                if len(added) == 2: break
+        return f"{m.group(1)}{inner}{btns}{m.group(3)}"
+    body = re.sub(r"(<li>)(.*?)(</li>)", link, body, flags=re.S)
+    body = re.sub(r"(<h3>)([^<]*)(</h3>)", link, body)
+    return body
 
 def build():
     count = 0
@@ -115,6 +169,10 @@ def build():
         body = "\n".join(lines[3:])
         body = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: ICONS[m.group(1)], body)
         body = body.replace("{{tower}}", TOWER)
+        part = SRC / "_gear-guides-grid.part"
+        if "{{gear-guides}}" in body and part.exists():
+            body = body.replace("{{gear-guides}}", re.sub(r"\{\{icon:(\w+)\}\}", lambda m: ICONS[m.group(1)], part.read_text()))
+        body = add_gear_links(f.stem, body)
         (ROOT / f"{f.stem}.html").write_text(
             page(f.stem, meta["title"], meta["desc"], meta["nav"], body), encoding="utf-8")
         count += 1

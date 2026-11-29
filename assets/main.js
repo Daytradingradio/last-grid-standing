@@ -104,3 +104,30 @@
     upd();
   }
 })();
+
+/* ---------- Product picks on gear guide pages ---------- */
+(function () {
+  var slots = document.querySelectorAll('[data-products]');
+  if (!slots.length) return;
+  var data = window.LGS_PRODUCTS || {};
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  slots.forEach(function (el) {
+    var picks = data[el.dataset.products] || [];
+    if (!picks.length) {
+      el.innerHTML = [1, 2, 3].map(function () {
+        return '<div class="card product"><div class="pimg ph" aria-hidden="true">PICK COMING SOON</div>' +
+          '<h3>Field-tested pick coming soon</h3><p>We’re testing options now. Use the “What to look for” list above in the meantime.</p></div>';
+      }).join('');
+      return;
+    }
+    el.innerHTML = picks.map(function (p) {
+      var img = p.image ? '<img class="pimg" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="pimg ph" aria-hidden="true">NO IMAGE</div>';
+      var links = (p.links || []).map(function (l, i) {
+        return '<a class="btn ' + (i === 0 ? 'btn-primary' : 'btn-ghost') + '" href="' + esc(l.url) + '" target="_blank" rel="sponsored noopener">' + esc(l.label) + '</a>';
+      }).join('');
+      return '<div class="card product">' + img + (p.note ? '<span class="tag tag-orange">' + esc(p.note) + '</span>' : '') +
+        '<h3>' + esc(p.name) + '</h3>' + (p.price ? '<p class="price">' + esc(p.price) + '</p>' : '') +
+        '<div class="btn-row" style="margin-top:auto;padding-top:12px">' + links + '</div></div>';
+    }).join('');
+  });
+})();
