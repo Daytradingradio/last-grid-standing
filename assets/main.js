@@ -131,3 +131,51 @@
     }).join('');
   });
 })();
+
+/* ---------- Team page + profile pages ---------- */
+(function () {
+  var team = window.LGS_TEAM; if (!team) return;
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function initials(n) { var w = String(n).replace(/[\[\]]/g, '').trim().split(/\s+/); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
+  function photo(p, cls) {
+    return p.photo ? '<img class="' + cls + '" src="' + esc(p.photo) + '" alt="Photo of ' + esc(p.name) + '" loading="lazy">'
+      : '<div class="' + cls + ' ph-person" aria-hidden="true">' + esc(initials(p.name)) + '</div>';
+  }
+  function tags(list) { return (list || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(''); }
+
+  var hosts = document.getElementById('team-hosts');
+  if (hosts) hosts.innerHTML = team.filter(function (p) { return p.group === 'host'; }).map(function (p) {
+    return '<article class="card host-card">' + photo(p, 'host-photo') + '<div class="host-body">' +
+      '<span class="eyebrow">' + esc(p.role) + '</span><h3 class="host-name">' + esc(p.name) + '</h3>' +
+      '<p>' + esc(p.short) + '</p><div class="tag-row">' + tags(p.expertise) + '</div>' +
+      '<a class="btn btn-ghost" href="profile.html?id=' + esc(p.id) + '" style="align-self:flex-start;margin-top:14px">View full profile →</a></div></article>';
+  }).join('');
+
+  var adv = document.getElementById('team-advisors');
+  if (adv) adv.innerHTML = team.filter(function (p) { return p.group === 'advisor'; }).map(function (p) {
+    return '<a class="card advisor-card" href="profile.html?id=' + esc(p.id) + '">' + photo(p, 'advisor-photo') +
+      '<span class="tag tag-orange">' + esc(p.role) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.short) + '</p>' +
+      '<div class="tag-row">' + tags(p.expertise) + '</div><span class="more">View profile →</span></a>';
+  }).join('');
+
+  var prof = document.getElementById('profile');
+  if (prof) {
+    var id = new URLSearchParams(location.search).get('id');
+    var p = team.filter(function (x) { return x.id === id; })[0];
+    if (!p) { prof.innerHTML = '<div class="wrap" style="padding:80px 24px"><h1>Profile not found</h1><p><a href="team.html">Back to the team</a></p></div>'; return; }
+    document.title = p.name + ' | Last Grid Standing';
+    var creds = (p.creds || []).length ? '<div class="card"><span class="eyebrow">Background &amp; credentials</span><ul class="check">' +
+      p.creds.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>' : '';
+    var links = (p.links || []).map(function (l) { return '<a class="btn btn-ghost" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('');
+    prof.innerHTML =
+      '<div class="page-head"><div class="wrap profile-head">' + photo(p, 'profile-photo') + '<div>' +
+      '<span class="crumb"><a href="index.html">Home</a> / <a href="team.html">Team</a> / ' + esc(p.name) + '</span>' +
+      '<span class="eyebrow" style="margin-top:14px">' + esc(p.role) + (p.location ? ' · ' + esc(p.location) : '') + '</span>' +
+      '<h1>' + esc(p.name) + '</h1><p>' + esc(p.short) + '</p></div></div></div>' +
+      '<section><div class="wrap grid g2" style="gap:28px;align-items:start">' +
+      '<div class="card"><span class="eyebrow">Profile</span>' + (p.bio || []).map(function (b) { return '<p style="color:#E9E4D4;font-size:17px">' + esc(b) + '</p>'; }).join('') + '</div>' +
+      '<div style="display:grid;gap:22px"><div class="card"><span class="eyebrow">Areas of expertise</span><div class="tag-row">' + tags(p.expertise) + '</div></div>' + creds +
+      (links ? '<div class="btn-row">' + links + '</div>' : '') + '</div></div>' +
+      '<div class="wrap" style="margin-top:28px"><a class="btn btn-ghost" href="team.html">← Back to the team</a></div></section>';
+  }
+})();

@@ -198,3 +198,14 @@ a.gl{display:inline-block;margin-left:8px;padding:2px 9px;border:1.5px solid var
 a.gl:hover{background:var(--orange);color:var(--ink)}
 .section-bone a.gl{color:var(--orange-dk);border-color:var(--orange-dk)}
 .icon{width:46px;height:46px;flex-shrink:0}
+/* Team */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ph-person{display:flex;align-items:center;justify-content:center;background:var(--olive);color:var(--bone);font-family:var(--display);letter-spacing:2px}
+.host-card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start;padding:26px}
+.host-photo{width:220px;height:220px;object-fit:cover;border-radius:var(--radius);border:3px solid var(--orange);font-size:84px}
+.host-body{display:flex;flex-direction:column}
+.host-name{font-size:40px}
+@media (max-width:700px){.host-card{grid-template-columns:minmax(0,1fr)} .host-photo{width:160px;height:160px;font-size:60px}}
+.advisor-photo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);margin-bottom:10px;font-size:72px}
+.profile-head{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.profile-photo{width:200px;height:200px;object-fit:cover;border-radius:var(--radius);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);font-size:80px;flex-shrink:0}

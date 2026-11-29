@@ -46,7 +46,7 @@ ICONS = {
 NAV = [
     ("index", "Home"), ("start-here", "Start Here"), ("episodes", "Episodes"), ("gear", "Gear"),
     ("skills", "Skills"), ("hunt-fish", "Hunt &amp; Fish"), ("wild-plants", "Wild Plants"),
-    ("home-defense", "Home Defense"), ("scenarios", "What Next"), ("tools", "Tools"),
+    ("home-defense", "Home Defense"), ("scenarios", "What Next"), ("tools", "Tools"), ("team", "Team"),
 ]
 
 def page(name, title, desc, navkey, body):
@@ -69,7 +69,7 @@ def page(name, title, desc, navkey, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Black+Ops+One&amp;family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -93,12 +93,12 @@ def page(name, title, desc, navkey, body):
 </div>
 <div><h4>Learn</h4><ul><li><a href="start-here.html">Start Here</a></li><li><a href="skills.html">Skills</a></li><li><a href="hunt-fish.html">Hunt &amp; Fish</a></li><li><a href="wild-plants.html">Wild Plants</a></li><li><a href="scenarios.html">What Next Scenarios</a></li></ul></div>
 <div><h4>Prepare</h4><ul><li><a href="gear.html">Gear &amp; Checklists</a></li><li><a href="home-defense.html">Home Defense</a></li><li><a href="tools.html">Readiness Tools</a></li></ul></div>
-<div><h4>The Show</h4><ul><li><a href="episodes.html">Episodes</a></li><li><a href="sponsors.html">Sponsor the Show</a></li><li><a href="about.html">About</a></li></ul></div>
+<div><h4>The Show</h4><ul><li><a href="episodes.html">Episodes</a></li><li><a href="team.html">Meet the Team</a></li><li><a href="sponsors.html">Sponsor the Show</a></li><li><a href="about.html">About</a></li></ul></div>
 </div>
 <p class="fine">© <span data-year>2026</span> Last Grid Standing. Information on this site is for general education only — it is not medical, legal or professional advice. Know and follow your local, state and federal laws on firearms, hunting, fishing, trapping and foraging.</p>
 </div>
 </footer>
-<script src="assets/main.js?v=4"></script>
+<script src="assets/main.js?v=6"></script>
 </body>
 </html>
 """
