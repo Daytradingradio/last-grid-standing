@@ -49,7 +49,7 @@
       qs.forEach(function (q) {
         var id = q.dataset.id, val = answers[id];
         q.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === val ? 'true' : 'false'); });
-        if (val === 'yes') yes++; else gaps.push(q.dataset.gap);
+        if (val === 'yes') yes++; else gaps.push({ id: id, text: q.dataset.gap });
       });
       var pct = Math.round(yes / qs.length * 100);
       var rank = pct >= 90 ? 'LONG HAUL' : pct >= 65 ? 'TWO-WEEK STRONG' : pct >= 35 ? 'WEEKEND READY' : 'GRID DEPENDENT';
@@ -57,8 +57,8 @@
       document.getElementById('score-rank').textContent = rank;
       document.getElementById('score-bar').style.width = pct + '%';
       var g = document.getElementById('score-gaps');
-      g.innerHTML = gaps.length ? '<h4 style="margin-top:22px">Close these gaps first</h4><ul class="check">' +
-        gaps.slice(0, 6).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p style="margin-top:18px">Solid. Now drill it — run a weekend with the main breaker off.</p>';
+      g.innerHTML = gaps.length ? '<h4 style="margin-top:26px">Close these gaps — tap one for the full fix-it guide</h4><ul class="gap-list">' +
+        gaps.map(function (x) { return '<li><a href="fix-' + x.id + '.html"><span>' + x.text + '</span><span class="fix">FIX IT →</span></a></li>'; }).join('') + '</ul>' : '<p style="margin-top:18px">Solid. Now drill it — run a weekend with the main breaker off.</p>';
     }
     quiz.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-v]'); if (!b) return;
