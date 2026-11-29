@@ -5,6 +5,7 @@
   --orange:#E8701A; --orange-dk:#B8550F;
   --radius:4px; --max:1180px;
   --stencil:'Black Ops One', Impact, sans-serif;
+  --display:'Bebas Neue', Impact, sans-serif;
   --body:'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
 }
 *{box-sizing:border-box}
@@ -12,8 +13,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.65}
 img,svg{max-width:100%}
 a{color:var(--orange)} a:hover{color:#ff8a33}
-h1,h2,h3,h4{font-family:var(--stencil);font-weight:400;letter-spacing:1.5px;line-height:1.1;margin:0 0 .5em;color:var(--bone)}
-h1{font-size:clamp(40px,7vw,84px)} h2{font-size:clamp(30px,4.2vw,48px)} h3{font-size:24px} h4{font-size:19px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:1.5px;line-height:1.05;margin:0 0 .5em;color:var(--bone)}
+h1{font-size:clamp(46px,8vw,96px)} h2{font-size:clamp(36px,4.8vw,56px)} h3{font-size:29px} h4{font-size:23px}
 p{margin:0 0 1em}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 .hazard{height:14px;background:repeating-linear-gradient(-45deg,var(--orange) 0 18px,var(--ink) 18px 36px)}
@@ -125,7 +126,7 @@ th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--orange
 
 /* Episodes */
 .ep{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:start}
-.ep-num{aspect-ratio:1/1;background:var(--olive);border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--stencil);color:var(--bone);line-height:1}
+.ep-num{aspect-ratio:1/1;background:var(--olive);border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);color:var(--bone);line-height:1}
 .ep-num span{font-size:13px;font-family:var(--body);font-weight:800;letter-spacing:3px;color:var(--orange)}
 .ep-num b{font-weight:400;font-size:46px}
 @media (max-width:560px){.ep{grid-template-columns:90px minmax(0,1fr)} .ep-num b{font-size:30px}}
@@ -145,7 +146,7 @@ th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--orange
 .seg button{min-width:64px;min-height:44px;border-radius:var(--radius);border:2px solid var(--olive-lt);background:transparent;color:var(--bone);font:700 14px var(--body);letter-spacing:1px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
 .score{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:22px;padding:22px;background:var(--olive-dk);border-radius:var(--radius)}
-.score .num{font-family:var(--stencil);font-size:64px;line-height:1;color:var(--orange)}
+.score .num{font-family:var(--display);font-size:64px;line-height:1;color:var(--orange)}
 .meter{height:14px;background:var(--ink);border-radius:8px;overflow:hidden;flex:1 1 200px}
 .meter i{display:block;height:100%;background:var(--orange);width:0;transition:width .3s}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -155,7 +156,7 @@ th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--orange
 .results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 @media (max-width:760px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:var(--ink);border-radius:var(--radius);padding:16px}
-.stat b{display:block;font-family:var(--stencil);font-weight:400;font-size:32px;color:var(--orange);line-height:1.1}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:32px;color:var(--orange);line-height:1.1}
 .stat span{font-size:13px;color:var(--bone-dk);letter-spacing:1px}
 .bob-group h4{margin-top:22px;color:var(--orange)}
 .bob-item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed #33372A;cursor:pointer}
