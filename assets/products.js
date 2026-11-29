@@ -37,7 +37,9 @@ window.LGS_PRODUCTS = {
   "ferro-rod": [],
   "compass": [],
   "emergency-food-kit": [],
-  "fireproof-document-bag": []
+  "fireproof-document-bag": [],
+  "quick-access-gun-safe": [],
+  "pepper-spray": []
 };
 
 /* EXAMPLE (copy this shape):

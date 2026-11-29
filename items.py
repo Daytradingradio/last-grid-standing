@@ -183,6 +183,20 @@ ITEMS = [
   "One at home; a waterproof pouch for each go-bag.",
   ["Keep copies, not originals, in your go-bag"],
   [("fix-cash.html","Fix it: cash + documents")]),
+ ("quick-access-gun-safe","Quick-Access Gun Safe","Defense","shield",
+  "A small, fast-opening safe that keeps a defensive firearm secured but reachable in seconds.",
+  "It solves the home-defense storage problem: locked away from kids and intruders, but open in seconds when you need it. In New York, locked storage is becoming the rule for every gun owner.",
+  ["Biometric (fingerprint) or keypad entry, with a backup key","Steel construction with pry-resistant door","Bolt-down mounting holes, so it can't be carried off","Battery backup and a low-battery warning","Interior padding; fits your handgun plus a light"],
+  "One per defensive firearm kept at the bedside, plus a full-size safe for everything else.",
+  ["Practice opening it in the dark until it's automatic","Change batteries on a schedule","Bolt it to the floor, a nightstand or a stud"],
+  [("home-defense.html#firearms","Home defense: firearms")]),
+ ("pepper-spray","Pepper Spray","Defense","shield",
+  "A compact, less-lethal self-defense spray.",
+  "It gives every adult in the family a legal, less-lethal option at home, in the car and on the go.",
+  ["OC (oleoresin capsicum) formula from a reputable brand","Gel or stream pattern resists wind blowback","Safety cap or flip-top to prevent accidental discharge","In New York: 0.75 oz max canister, bought in person from a licensed firearms dealer or pharmacist (18+)"],
+  "One per adult, plus one in each car (where legal).",
+  ["Buy an inert practice canister to train with","Replace it before the expiration date","Know your state's rules on purchase and carry"],
+  [("home-defense.html#firearms","Home defense: personal defense")])
 ]
 
 def page(it):
