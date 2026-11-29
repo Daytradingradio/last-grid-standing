@@ -209,6 +209,17 @@ FIXES = [
   related=[("scenarios.html#econ","Scenario: Economic collapse"),("gear.html#bob","Gear: Bug-out bag")]),
 ]
 
+FOOD_CALC = '''
+<section class="food-print-scope" id="calculator">
+<div class="wrap">
+  <div class="section-head"><span class="eyebrow">Food calculator</span><h2>How much to buy &amp; what it costs at Costco</h2>
+  <p>Enter your family size and how long you want to be covered. You'll get an itemized Costco shopping list with quantities and current estimated prices that you can print and take to the store. Switch to <b>90-Day Extreme</b> for a long-term, bulk-staples plan.</p></div>
+  <div id="food-calc" data-days="14"></div>
+</div>
+</section>
+<script src="assets/food-calc.js?v=1"></script>
+'''
+
 GOBAG = '''
 <section class="section-ink2">
 <div class="wrap">
@@ -281,6 +292,7 @@ nav: tools
     else:
         gear = "".join(f'<div class="card"><h3>{n}</h3><p>{d}</p></div>' for n, d in f["gear"])
         steps = "".join(f'<li>{s}</li>' for s in f["steps"])
+        food_calc = FOOD_CALC if f["id"] == "food" else ""
         body = f'''
 <section class="section-ink2">
 <div class="wrap">
@@ -289,7 +301,7 @@ nav: tools
   <div class="callout"><strong>Where to get it</strong>{f["where"]}</div>
 </div>
 </section>
-<section>
+{food_calc}<section>
 <div class="wrap">
   <div class="section-head"><span class="eyebrow">Step 2</span><h2>How to do it</h2></div>
   <ol class="steps">{steps}</ol>
