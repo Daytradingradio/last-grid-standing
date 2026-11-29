@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readiness Tools | Last Grid Standing</title>
+<meta name="description" content="Free survival readiness tools — score your household's grid-down readiness, calculate water and food storage, and build an interactive bug-out bag checklist.">
+<meta property="og:title" content="Readiness Tools | Last Grid Standing">
+<meta property="og:description" content="Free survival readiness tools — score your household's grid-down readiness, calculate water and food storage, and build an interactive bug-out bag checklist.">
+<meta name="theme-color" content="#4B5320">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&amp;family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hazard" aria-hidden="true"></div>
+<header class="site-header">
+<nav class="nav" aria-label="Main">
+<a class="brand" href="index.html"><span style="color:#E8701A"><svg viewBox="-52 -22 104 244" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M-32 220 L-8 0 L8 0 L32 220 M-48 40 L48 40 M-36 80 L36 80 M-8 0 L0 -18 L8 0 M-28 180 L24 130 M28 180 L-24 130 M-22 130 L18 85 M22 130 L-18 85 M-16 80 L12 40 M16 80 L-12 40"/></g></svg></span><span><b>LAST GRID STANDING</b><small>PREPARE. DEFEND. ENDURE.</small></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<ul id="menu"><li><a href="index.html">Home</a></li><li><a href="start-here.html">Start Here</a></li><li><a href="episodes.html">Episodes</a></li><li><a href="gear.html">Gear</a></li><li><a href="skills.html">Skills</a></li><li><a href="hunt-fish.html">Hunt &amp; Fish</a></li><li><a href="wild-plants.html">Wild Plants</a></li><li><a href="home-defense.html">Home Defense</a></li><li><a href="scenarios.html">What Next</a></li><li><a href="tools.html" aria-current=page>Tools</a></li></ul>
+</nav>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap">
+  <span class="crumb"><a href="index.html">Home</a> / Tools</span>
+  <h1 style="margin-top:12px">Readiness Tools</h1>
+  <p>Find your gaps, do the math and build your bag. Your answers save in this browser, so you can come back and pick up where you left off.</p>
+  <nav class="toc" aria-label="On this page"><a href="#score">Readiness Score</a><a href="#calc">Water &amp; Food Calculator</a><a href="#bob">Bug-Out Bag Checklist</a></nav>
+</div></div>
+
+<section>
+<div class="wrap">
+  <article class="guide" id="score">
+    <span class="eyebrow">Tool 01</span>
+    <h2>Grid-Down Readiness Score</h2>
+    <p style="color:#C9C4B0">Answer honestly. Does your household have:</p>
+    <div class="tool" id="quiz">
+<div class="q" data-id="water" data-gap="Store 14 days of water — 1 gallon per person per day"><span>At least 14 days of stored water (1 gal/person/day)?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="filter" data-gap="Get a water filter plus bleach or purification tablets"><span>A water filter AND a backup purification method?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="food" data-gap="Build two weeks of shelf-stable food you already eat"><span>Two weeks of food that needs no refrigeration?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="cook" data-gap="Add a camp stove or grill with stored fuel (outdoor use)"><span>A safe way to cook without grid power?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="heat" data-gap="Plan winter heat: wool blankets, sleeping bags, safe heater"><span>A way to stay warm through a winter outage?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="light" data-gap="Get a headlamp or flashlight for every person"><span>Lights and batteries for every person?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="radio" data-gap="Buy a NOAA weather radio"><span>A battery or crank NOAA weather radio?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="med" data-gap="Build a trauma kit and take a Stop the Bleed class"><span>A first-aid kit with a tourniquet you know how to use?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="rx" data-gap="Work with your doctor on a 30-day medication buffer"><span>A 30-day supply of essential medications?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="bags" data-gap="Pack a 72-hour go-bag for each person"><span>A packed go-bag for every family member?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="plan" data-gap="Write a family emergency plan with meeting points"><span>A written family plan with meeting points?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+<div class="q" data-id="cash" data-gap="Keep cash in small bills and copies of documents"><span>Cash on hand and copies of key documents?</span><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
+      <div class="score" aria-live="polite">
+        <div class="num"><span id="score-num">0</span>%</div>
+        <div style="flex:1 1 220px"><div style="font-weight:800;letter-spacing:3px;margin-bottom:8px" id="score-rank">GRID DEPENDENT</div><div class="meter"><i id="score-bar"></i></div></div>
+      </div>
+      <div id="score-gaps"></div>
+    </div>
+  </article>
+
+  <article class="guide" id="calc">
+    <span class="eyebrow">Tool 02</span>
+    <h2>Water &amp; Food Calculator</h2>
+    <div class="tool">
+      <div class="fields">
+        <div class="field"><label for="c-people">People</label><input id="c-people" type="number" min="0" value="4" inputmode="numeric"></div>
+        <div class="field"><label for="c-pets">Pets</label><input id="c-pets" type="number" min="0" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="c-days">Days</label><input id="c-days" type="number" min="0" value="14" inputmode="numeric"></div>
+      </div>
+      <div class="results" aria-live="polite">
+        <div class="stat"><b id="r-water">0</b><span>gallons of water</span></div>
+        <div class="stat"><b id="r-cases">0</b><span>5-gallon jugs</span></div>
+        <div class="stat"><b id="r-cal">0</b><span>calories of food</span></div>
+        <div class="stat"><b id="r-rice">0</b><span>lbs of rice to match (for scale)</span></div>
+      </div>
+      <p style="color:#C9C4B0;font-size:14.5px;margin-top:16px">Based on 1 gallon of water per person per day (drinking and basic hygiene), about half a gallon per pet, and 2,000 calories per person per day. Add more for hot climates, nursing mothers, illness and hard physical work.</p>
+    </div>
+  </article>
+
+  <article class="guide" id="bob">
+    <span class="eyebrow">Tool 03</span>
+    <h2>Bug-Out Bag Checklist</h2>
+    <div class="tool">
+      <div class="score" style="margin-top:0">
+        <div class="num" id="bob-count" style="font-size:44px">0 / 33</div>
+        <div class="meter"><i id="bob-bar"></i></div>
+        <div class="btn-row no-print"><button class="btn btn-ghost" type="button" id="bob-print">Print</button><button class="btn btn-ghost" type="button" id="bob-reset">Reset</button></div>
+      </div>
+      <div class="bob-group"><h4>Water</h4><label class="bob-item" for="b1"><input type="checkbox" id="b1"><span>3 liters of water</span></label><label class="bob-item" for="b2"><input type="checkbox" id="b2"><span>Filter bottle or straw</span></label><label class="bob-item" for="b3"><input type="checkbox" id="b3"><span>Purification tablets</span></label><label class="bob-item" for="b4"><input type="checkbox" id="b4"><span>Metal cup or pot</span></label></div><div class="bob-group"><h4>Food</h4><label class="bob-item" for="b5"><input type="checkbox" id="b5"><span>3 days of no-cook food</span></label><label class="bob-item" for="b6"><input type="checkbox" id="b6"><span>Spoon or spork</span></label><label class="bob-item" for="b7"><input type="checkbox" id="b7"><span>Small stove and fuel</span></label></div><div class="bob-group"><h4>Shelter & Warmth</h4><label class="bob-item" for="b8"><input type="checkbox" id="b8"><span>Tarp or tent</span></label><label class="bob-item" for="b9"><input type="checkbox" id="b9"><span>Sleeping bag or quilt</span></label><label class="bob-item" for="b10"><input type="checkbox" id="b10"><span>Emergency blanket</span></label><label class="bob-item" for="b11"><input type="checkbox" id="b11"><span>Rain jacket</span></label><label class="bob-item" for="b12"><input type="checkbox" id="b12"><span>Warm layer, hat and gloves</span></label><label class="bob-item" for="b13"><input type="checkbox" id="b13"><span>Spare wool socks</span></label></div><div class="bob-group"><h4>Fire & Tools</h4><label class="bob-item" for="b14"><input type="checkbox" id="b14"><span>Lighter</span></label><label class="bob-item" for="b15"><input type="checkbox" id="b15"><span>Ferro rod</span></label><label class="bob-item" for="b16"><input type="checkbox" id="b16"><span>Tinder</span></label><label class="bob-item" for="b17"><input type="checkbox" id="b17"><span>Fixed-blade knife</span></label><label class="bob-item" for="b18"><input type="checkbox" id="b18"><span>Multitool</span></label><label class="bob-item" for="b19"><input type="checkbox" id="b19"><span>50 ft paracord</span></label><label class="bob-item" for="b20"><input type="checkbox" id="b20"><span>Duct tape</span></label></div><div class="bob-group"><h4>First Aid & Hygiene</h4><label class="bob-item" for="b21"><input type="checkbox" id="b21"><span>First-aid kit with tourniquet</span></label><label class="bob-item" for="b22"><input type="checkbox" id="b22"><span>Personal medications</span></label><label class="bob-item" for="b23"><input type="checkbox" id="b23"><span>Hand sanitizer and wipes</span></label><label class="bob-item" for="b24"><input type="checkbox" id="b24"><span>Toilet paper and trowel</span></label></div><div class="bob-group"><h4>Navigation & Comms</h4><label class="bob-item" for="b25"><input type="checkbox" id="b25"><span>Paper map of your area</span></label><label class="bob-item" for="b26"><input type="checkbox" id="b26"><span>Compass</span></label><label class="bob-item" for="b27"><input type="checkbox" id="b27"><span>Headlamp and spare batteries</span></label><label class="bob-item" for="b28"><input type="checkbox" id="b28"><span>Radio</span></label><label class="bob-item" for="b29"><input type="checkbox" id="b29"><span>Power bank and cable</span></label><label class="bob-item" for="b30"><input type="checkbox" id="b30"><span>Whistle</span></label></div><div class="bob-group"><h4>Documents & Cash</h4><label class="bob-item" for="b31"><input type="checkbox" id="b31"><span>Copies of IDs and insurance</span></label><label class="bob-item" for="b32"><input type="checkbox" id="b32"><span>Cash in small bills</span></label><label class="bob-item" for="b33"><input type="checkbox" id="b33"><span>Emergency contact card</span></label></div>
+    </div>
+  </article>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="index.html"><span style="color:#E8701A"><svg viewBox="-52 -22 104 244" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M-32 220 L-8 0 L8 0 L32 220 M-48 40 L48 40 M-36 80 L36 80 M-8 0 L0 -18 L8 0 M-28 180 L24 130 M28 180 L-24 130 M-22 130 L18 85 M22 130 L-18 85 M-16 80 L12 40 M16 80 L-12 40"/></g></svg></span><span><b>LAST GRID STANDING</b><small>A WEEKLY SURVIVAL PODCAST</small></span></a>
+<p style="margin-top:16px;color:#C9C4B0;max-width:340px">Everything you need when everything fails. Grid-down preparedness, self-reliance and the skills to see it through.</p>
+</div>
+<div><h4>Learn</h4><ul><li><a href="start-here.html">Start Here</a></li><li><a href="skills.html">Skills</a></li><li><a href="hunt-fish.html">Hunt &amp; Fish</a></li><li><a href="wild-plants.html">Wild Plants</a></li><li><a href="scenarios.html">What Next Scenarios</a></li></ul></div>
+<div><h4>Prepare</h4><ul><li><a href="gear.html">Gear &amp; Checklists</a></li><li><a href="home-defense.html">Home Defense</a></li><li><a href="tools.html">Readiness Tools</a></li></ul></div>
+<div><h4>The Show</h4><ul><li><a href="episodes.html">Episodes</a></li><li><a href="sponsors.html">Sponsor the Show</a></li><li><a href="about.html">About</a></li></ul></div>
+</div>
+<p class="fine">© <span data-year>2026</span> Last Grid Standing. Information on this site is for general education only — it is not medical, legal or professional advice. Know and follow your local, state and federal laws on firearms, hunting, fishing, trapping and foraging.</p>
+</div>
+</footer>
+<script src="assets/main.js"></script>
+</body>
+</html>

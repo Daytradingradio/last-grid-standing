@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: last-grid-standing
+    runtime: static
+    staticPublishPath: .
+    buildCommand: ""
