@@ -131,6 +131,9 @@ GEARLINKS = [
     (r"backpack", "go-bag-backpack"),
     (r"quick-access safe|gun safe", "quick-access-gun-safe"),
     (r"pepper spray", "pepper-spray"),
+    (r"binoculars", "hunting-binoculars"),
+    (r"spinning (rod|combo)|rod and reel", "spinning-rod-combo"),
+    (r"cage trap", "trapping-starter-kit"),
 ]
 
 SHORT = {"squeeze-water-filter":"Squeeze filter","gravity-water-filter":"Water filter","water-purification-tablets":"Tablets",
@@ -138,7 +141,7 @@ SHORT = {"squeeze-water-filter":"Squeeze filter","gravity-water-filter":"Water f
  "cold-weather-sleeping-bag":"Sleeping bag","indoor-safe-propane-heater":"Heater","co-detector":"CO detector","headlamp":"Headlamp",
  "led-lantern":"Lantern","portable-power-station":"Power station","dual-fuel-generator":"Generator","noaa-weather-radio":"Weather radio",
  "two-way-radios":"Radios","tourniquet":"Tourniquet","trauma-first-aid-kit":"First-aid kit","fixed-blade-knife":"Knife","multitool":"Multitool",
- "ferro-rod":"Ferro rod","compass":"Compass","emergency-food-kit":"Emergency food","fireproof-document-bag":"Document bag","go-bag-backpack":"Backpack","quick-access-gun-safe":"Gun safe","pepper-spray":"Pepper spray"}
+ "ferro-rod":"Ferro rod","compass":"Compass","emergency-food-kit":"Emergency food","fireproof-document-bag":"Document bag","go-bag-backpack":"Backpack","quick-access-gun-safe":"Gun safe","pepper-spray":"Pepper spray","hunting-binoculars":"Binoculars","spinning-rod-combo":"Rod & reel","trapping-starter-kit":"Trapping kit","fishing-tackle-kit":"Tackle kit"}
 
 def add_gear_links(name, body):
     """Puts a small 'Guide' button next to every mention of a gear item in list items and card titles."""

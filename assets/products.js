@@ -39,7 +39,11 @@ window.LGS_PRODUCTS = {
   "emergency-food-kit": [],
   "fireproof-document-bag": [],
   "quick-access-gun-safe": [],
-  "pepper-spray": []
+  "pepper-spray": [],
+  "hunting-binoculars": [],
+  "spinning-rod-combo": [],
+  "fishing-tackle-kit": [],
+  "trapping-starter-kit": []
 };
 
 /* EXAMPLE (copy this shape):
