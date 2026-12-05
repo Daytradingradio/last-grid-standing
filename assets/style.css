@@ -234,3 +234,6 @@ table.shop tfoot td{border-top:2px solid var(--olive-lt);font-size:18px}
   body.printing-food section{padding:0}
   body.printing-food .fc-note{color:#333}
 }
+/* Threat Gauge mini panel (loaded from daytradingradio.com) */
+.tg-wrap{max-width:var(--max);margin:0 auto;padding:10px 24px 8px}
+.tg-wrap .threat-gauge-mini{width:100%;min-height:44px}
