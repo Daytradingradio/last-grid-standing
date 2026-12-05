@@ -234,6 +234,9 @@ table.shop tfoot td{border-top:2px solid var(--olive-lt);font-size:18px}
   body.printing-food section{padding:0}
   body.printing-food .fc-note{color:#333}
 }
-/* Threat Gauge mini panel (loaded from daytradingradio.com) */
-.tg-wrap{max-width:var(--max);margin:0 auto;padding:10px 24px 8px}
-.tg-wrap .threat-gauge-mini{width:100%;min-height:44px}
+/* Threat Gauge mini panel (loaded from daytradingradio.com) — sits next to the title */
+.head-top{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:var(--max);margin:0 auto;padding:14px 24px 4px}
+.head-gauge{flex:0 1 640px;min-width:0;min-height:58px}
+.head-gauge .threat-gauge-mini{zoom:1.3;width:calc(100% / 1.3)}
+.head-top + .nav{padding-top:4px}
+@media (max-width:1020px){.head-top{flex-wrap:wrap;gap:12px}.head-gauge{flex:1 1 100%}.head-gauge .threat-gauge-mini{zoom:1.15;width:calc(100% / 1.15)}}

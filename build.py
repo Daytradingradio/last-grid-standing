@@ -69,15 +69,17 @@ def page(name, title, desc, navkey, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Black+Ops+One&amp;family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="tg-wrap"><div class="threat-gauge-mini"></div></div>
 <div class="hazard" aria-hidden="true"></div>
 <header class="site-header">
-<nav class="nav" aria-label="Main">
+<div class="head-top">
 <a class="brand" href="index.html"><span style="color:#E8701A">{TOWER}</span><span><b>LAST GRID STANDING</b><small>PREPARE. DEFEND. ENDURE.</small></span></a>
+<div class="head-gauge"><div class="threat-gauge-mini"></div></div>
+</div>
+<nav class="nav" aria-label="Main">
 <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 <ul id="menu">{links}</ul>
 </nav>
